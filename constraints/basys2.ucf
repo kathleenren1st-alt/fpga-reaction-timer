@@ -1,0 +1,80 @@
+# ============================================================
+# Reaction Test - Basys2
+# Top ports:
+# clk, reset, start, react
+# go_led, fail_led
+# an[3:0]
+# seg[6:0]
+# ============================================================
+
+# ------------------------------------------------------------
+# 50 MHz Clock
+# ------------------------------------------------------------
+NET "clk" LOC = B8;
+NET "clk" IOSTANDARD = LVCMOS33;
+
+NET "clk" TNM_NET = "clk";
+TIMESPEC TS_clk = PERIOD "clk" 20 ns HIGH 50 %;
+
+# ------------------------------------------------------------
+# Reset switch
+# SW0
+# ------------------------------------------------------------
+NET "reset" LOC = P11;
+NET "reset" IOSTANDARD = LVCMOS33;
+
+# ------------------------------------------------------------
+# Push buttons
+# BTN0 = START
+# BTN1 = REACT
+# ------------------------------------------------------------
+NET "start" LOC = G12;
+NET "start" IOSTANDARD = LVCMOS33;
+
+NET "react" LOC = C11;
+NET "react" IOSTANDARD = LVCMOS33;
+
+# ------------------------------------------------------------
+# LEDs
+# LD0 = GO
+# LD1 = FAIL
+# ------------------------------------------------------------
+NET "go_led" LOC = M5;
+NET "go_led" IOSTANDARD = LVCMOS33;
+
+NET "fail_led" LOC = M11;
+NET "fail_led" IOSTANDARD = LVCMOS33;
+
+# ------------------------------------------------------------
+# 4-digit seven-segment display
+# Digit select
+# ------------------------------------------------------------
+NET "an[0]" LOC = F12;
+NET "an[1]" LOC = J12;
+NET "an[2]" LOC = M13;
+NET "an[3]" LOC = K14;
+
+NET "an[0]" IOSTANDARD = LVCMOS33;
+NET "an[1]" IOSTANDARD = LVCMOS33;
+NET "an[2]" IOSTANDARD = LVCMOS33;
+NET "an[3]" IOSTANDARD = LVCMOS33;
+
+# ------------------------------------------------------------
+# Seven-segment display
+# seg[6:0] = a b c d e f g
+# ------------------------------------------------------------
+NET "seg[6]" LOC = L14;   # CA = a
+NET "seg[5]" LOC = H12;   # CB = b
+NET "seg[4]" LOC = N14;   # CC = c
+NET "seg[3]" LOC = N11;   # CD = d
+NET "seg[2]" LOC = P12;   # CE = e
+NET "seg[1]" LOC = L13;   # CF = f
+NET "seg[0]" LOC = M12;   # CG = g
+
+NET "seg[6]" IOSTANDARD = LVCMOS33;
+NET "seg[5]" IOSTANDARD = LVCMOS33;
+NET "seg[4]" IOSTANDARD = LVCMOS33;
+NET "seg[3]" IOSTANDARD = LVCMOS33;
+NET "seg[2]" IOSTANDARD = LVCMOS33;
+NET "seg[1]" IOSTANDARD = LVCMOS33;
+NET "seg[0]" IOSTANDARD = LVCMOS33;
